@@ -1,6 +1,6 @@
 /* TRAIN.ALDO — service worker
    A OGNI RILASCIO incrementa VERSION, altrimenti l'iPhone mostra la versione vecchia. */
-var VERSION = 'v74';
+var VERSION = 'v75';
 var CACHE = 'trainaldo-' + VERSION;
 var CORE = [
   './',
@@ -14,7 +14,9 @@ var CORE = [
   'icons/icon-512.png',
   'img/bow-logo.png',
   'fonts/BarlowCondensed-BlackItalic.woff2',
-  'fonts/CaveatBrush.woff2'
+  'fonts/CaveatBrush.woff2',
+  'fonts/BebasNeue.woff2',
+  'fonts/Yesteryear.woff2'
 ];
 
 self.addEventListener('install', function (e) {

@@ -1026,3 +1026,21 @@ button.wk-stats .wk-hint { color: var(--red); }
 .wd.s-done small, .wd.s-done b, .wd.s-done span { color: var(--on-acc); }
 .wd.now { box-shadow: inset 0 0 0 2px var(--k); }
 .overlay { background: radial-gradient(120% 70% at 50% 0%, var(--red) 0%, transparent 72%), var(--k); }
+
+/* ---------- v75: font del mock-up — Bebas Neue (titoli, numeri, pulsanti) e Yesteryear («Beyond» in corsivo). Entrambi OFL, self-hosted ----------
+   Il marchio TRAIN.BEYOND resta in Barlow Condensed (logo scelto il 05/11); i messaggi motivazionali restano in Caveat Brush. */
+@font-face { font-family: 'Bebas Neue'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/BebasNeue.woff2) format('woff2'); }
+@font-face { font-family: 'Yesteryear'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/Yesteryear.woff2) format('woff2'); }
+.idrow .athlete, .sec-row h2, .hero .day-title, .hero .btn-sess, button.wk-stats b, .letter, .btn-log, .quads .quad, .set-btn, .sheet-title {
+  font-family: 'Bebas Neue', 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: normal; font-weight: 400; }
+.idrow .athlete { letter-spacing: .1em; }
+.sec-row h2 { font-size: 34px; letter-spacing: .03em; }
+.hero .day-title { font-size: 34px; letter-spacing: .02em; line-height: .95; }
+.hero .btn-sess, .btn-log { font-size: 25px; letter-spacing: .05em; }
+button.wk-stats b { font-size: 32px; letter-spacing: .02em; }
+.letter { font-size: 24px; letter-spacing: .02em; }
+.letter.sm { font-size: 15px; }
+.quads .quad { font-size: 27px; letter-spacing: .05em; }
+.set-btn { font-size: 23px; letter-spacing: .05em; }
+.sheet-title { font-size: 28px; letter-spacing: .04em; }
+.top::after { font-family: 'Yesteryear', 'Caveat Brush', cursive; font-size: 120px; bottom: -30px; opacity: .08; }
