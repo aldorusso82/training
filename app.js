@@ -129,9 +129,10 @@
       var mt = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (mt) mt.content = 'TRAIN.BEYOND';
       if (p.theme) {   // tema colori del profilo (es. Fisio Hub): {primary, dark, soft}
         var rs = document.documentElement.style;
-        if (p.theme.primary) { rs.setProperty('--red', p.theme.primary); var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = p.theme.primary; }
+        if (p.theme.primary) rs.setProperty('--red', p.theme.primary);   // v74: header sempre nero, il colore del profilo è la sfumatura
         if (p.theme.dark) rs.setProperty('--red-dark', p.theme.dark);
         if (p.theme.soft) rs.setProperty('--red-soft', p.theme.soft);
+        if (p.theme.primary) { rs.setProperty('--acc', p.theme.accent || p.theme.primary); rs.setProperty('--on-acc', '#fff'); }  // niente arancio Bow sui profili con tema proprio
       }
       state.variant = store.get('variant', {});
       $('version').textContent = 'v' + APP_VERSION + ' · schede aggiornate al ' + (p.updated || '—');
@@ -952,7 +953,7 @@
     document.body.classList.toggle('rehab-blue', k === 'rehab');
     document.body.classList.toggle('nutri-green', k === 'nutrition');
     document.body.classList.toggle('prac-grey', k === 'practice');
-    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) { if (!tc.dataset.o) tc.dataset.o = tc.content; tc.content = k === 'rehab' ? '#1d4e89' : k === 'nutrition' ? '#2f6b4f' : k === 'practice' ? '#4a4d55' : tc.dataset.o; }
+    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) { if (!tc.dataset.o) tc.dataset.o = tc.content; tc.content = tc.dataset.o; }  // v74: header sempre nero
   }
   function showSheet() {
     var was = !sheet.hidden;

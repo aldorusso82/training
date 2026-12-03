@@ -903,3 +903,126 @@ body.prac-grey .bnav .home-btn .hb-c { background: var(--or); color: #1b1b1f; }
 .main { padding-bottom: calc(var(--safe-b) * .12 + 100px); }
 .bnav { left: 30px; right: 30px; }
 .bnav button, .bnav .home-btn { font-size: 12px; }
+
+/* ---------- v74: stile Bow — nero, arancio, bianco con sfumature granata; icone lucide con luci ----------
+   --red resta il colore «sfumatura» (granata; blu in Rehab, verde in Nutrition, colore del profilo con theme).
+   --acc = arancio Bow (pulsanti, Day selezionato, icone); --on-acc = testo sopra l'arancio. */
+:root { --k: #0f0f10; --k2: #1c1c1e; --acc: #e8672a; --on-acc: #111; --bg: #f3f2ef; --line: #dcd9d3; }
+.cond { font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 900; }
+
+/* header: nero con bagliore granata, barrette Bow in alto, «Beyond» a pennello in filigrana */
+.top { overflow: hidden; box-shadow: 0 10px 26px -8px rgba(0,0,0,.45);
+  background: radial-gradient(90% 130% at 100% 0%, var(--red) 0%, transparent 68%), radial-gradient(70% 90% at 0% 100%, var(--red) 0%, transparent 62%), var(--k); }
+.top::before { content: ''; position: absolute; left: 50%; top: calc(var(--safe-t) + 3px); width: 84px; margin-left: -42px; height: 4px; z-index: 1;
+  background: linear-gradient(90deg, var(--acc) 0 31%, transparent 31% 34.5%, #fff 34.5% 65.5%, transparent 65.5% 69%, var(--red) 69%); }
+.top::after { content: 'Beyond'; position: absolute; right: -10px; bottom: -40px; z-index: 0; pointer-events: none;
+  font-family: 'Caveat Brush', 'Marker Felt', cursive; font-size: 140px; line-height: 1; color: #fff; opacity: .06; transform: rotate(-7deg); }
+.top > * { position: relative; z-index: 1; }
+.brand .bn, .top .brand .bn { color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.brand .bn span { color: var(--acc); }
+.brand .bn .bt { color: rgba(255,255,255,.6); }
+.home-ico { stroke: var(--acc); }
+.idrow .athlete { font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 900; letter-spacing: .08em; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.4); }
+.top .bowlogo { border-radius: 10px; box-shadow: 0 6px 16px -4px rgba(0,0,0,.6), inset 0 1px 0 #fff; }
+
+/* tab dei Day: vetro scuro; selezionato = arancio lucido; fatto = bianco */
+.tabs .tab { border-radius: 12px; color: #fff; background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.07); }
+.tabs .tab[aria-selected="true"] { color: var(--on-acc);
+  background: linear-gradient(180deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 48%, rgba(0,0,0,.14) 100%), var(--acc);
+  box-shadow: 0 6px 18px -6px var(--acc), inset 0 1px 0 rgba(255,255,255,.6); }
+.tabs .tab:has(.chk):not([aria-selected="true"]) { background: linear-gradient(180deg, #fff, #e6e4df); color: var(--k); box-shadow: inset 0 1px 0 #fff; }
+.tabs .tab.next:not([aria-selected="true"]) { color: #fff; box-shadow: inset 0 0 0 2px var(--acc), inset 0 1px 0 rgba(255,255,255,.18); }
+.tabs .tab.next::after { background: var(--acc); }
+.tabs .tab.next[aria-selected="true"]::after { background: var(--on-acc); }
+.tabs .tab.opt-tab:not([aria-selected="true"]) { background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+
+/* titolo di pagina: condensato corsivo, divisore con tacca arancio */
+.sec-row h2 { font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 30px; line-height: 1; letter-spacing: .01em; color: var(--k); }
+.sec-row h2 small { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-style: normal; font-weight: 800; font-size: 11px; letter-spacing: .26em; color: var(--red); margin-top: 6px; }
+.sec-row h2::after { content: ''; display: block; width: 140px; height: 2px; margin: 8px auto 2px;
+  background: linear-gradient(90deg, transparent, var(--k) 18%, var(--k) 43%, var(--acc) 43%, var(--acc) 57%, var(--k) 57%, var(--k) 82%, transparent); }
+
+/* riquadro del giorno: nero con luce granata e riflesso in alto */
+.hero { position: relative; overflow: hidden; color: #fff; border-radius: 20px; padding: 14px;
+  background: radial-gradient(120% 100% at 100% 0%, var(--red) 0%, transparent 62%), radial-gradient(80% 70% at 0% 100%, rgba(232,103,42,.16), transparent 70%), linear-gradient(165deg, #26262a, var(--k));
+  box-shadow: 0 16px 30px -14px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12); }
+.hero::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 46%; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0)); }
+.hero > * { position: relative; }
+.hero .day-title { font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 30px; line-height: 1; letter-spacing: .01em; color: #fff; }
+.hero .day-title small { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-style: normal; font-weight: 800; font-size: 11px; letter-spacing: .2em; color: var(--acc); margin-bottom: 8px; }
+.hero .opt { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-style: normal; font-size: 11px; background: rgba(255,255,255,.16); color: #fff; }
+.hero .opt.nxt { background: var(--acc); color: var(--on-acc); }
+.hero-desc { color: rgba(255,255,255,.78); }
+.hero .btn-sess { min-height: 52px; border-radius: 14px; color: var(--on-acc);
+  font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 23px; letter-spacing: .03em;
+  background: linear-gradient(180deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,.16) 100%), var(--acc);
+  box-shadow: 0 10px 22px -8px var(--acc), inset 0 1px 0 rgba(255,255,255,.65); }
+.hero .btn-sess.end { background: linear-gradient(180deg, #fff, #e6e4df); color: var(--k); box-shadow: inset 0 1px 0 #fff; }
+.hero .sess.on { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+
+/* numeri della settimana: riquadri neri tipo tabellone */
+button.wk-stats div { background: linear-gradient(180deg, #2c2c30, var(--k)); border: 0; border-radius: 12px; padding: 9px 4px 8px; text-align: center;
+  box-shadow: 0 8px 16px -8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.14); }
+button.wk-stats b { display: block; font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 900; font-size: 30px; line-height: 1; color: #fff; }
+button.wk-stats div:first-child b { color: var(--acc); }
+button.wk-stats small { display: block; margin-top: 3px; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+button.wk-stats .wk-hint { color: var(--red); }
+
+/* blocchi ed esercizi */
+.block { border: 0; border-radius: 16px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 10px 22px -14px rgba(0,0,0,.35); }
+.letter { color: var(--acc); border-radius: 11px; font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 900;
+  background: radial-gradient(circle at 30% 22%, rgba(255,255,255,.28), rgba(255,255,255,0) 46%), linear-gradient(160deg, #2e2e32, var(--k));
+  box-shadow: 0 5px 12px -4px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.2); }
+.block.mob .letter { color: #fff; background: radial-gradient(circle at 30% 22%, rgba(255,255,255,.32), rgba(255,255,255,0) 46%), var(--red); }
+.set-sq { border: 2px solid var(--k); color: var(--k); background: linear-gradient(180deg, #fff, #eceae6); box-shadow: inset 0 1px 0 #fff; }
+.set-sq.on { border-color: var(--acc); color: var(--on-acc);
+  background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,0) 50%, rgba(0,0,0,.15)), var(--acc);
+  box-shadow: 0 5px 12px -4px var(--acc), inset 0 1px 0 rgba(255,255,255,.6); }
+.btn-start, .rest .btn-start { background-image: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 55%); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 5px 12px -6px rgba(0,0,0,.5); }
+.btn-log { border: 0; color: #fff; font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 23px; letter-spacing: .03em;
+  background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0) 50%), linear-gradient(165deg, #2c2c30, var(--k));
+  box-shadow: 0 12px 24px -12px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.16); }
+.btn-log:active { background: var(--k); }
+
+/* footer: nero lucido; voce attiva arancio con alone; tasto Home = sfera arancio lucida */
+.bnav { border: 1px solid rgba(255,255,255,.06);
+  background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,0) 42%), linear-gradient(180deg, #232326, var(--k));
+  box-shadow: 0 14px 30px -8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12); }
+.bnav button { color: rgba(255,255,255,.72); }
+.bnav button.on { color: var(--acc); }
+.bnav button.on svg { filter: drop-shadow(0 0 6px var(--acc)); }
+.bnav .home-btn, .bnav .home-btn.on { color: #fff; }
+.bnav .home-btn .hb-c, body.prac-grey .bnav .home-btn .hb-c { color: var(--on-acc); border: 4px solid var(--bg);
+  background: radial-gradient(circle at 34% 26%, rgba(255,255,255,.85) 0%, rgba(255,255,255,.22) 18%, rgba(255,255,255,0) 40%), radial-gradient(circle at 50% 118%, rgba(0,0,0,.42), rgba(0,0,0,0) 56%), var(--acc);
+  box-shadow: 0 8px 20px -4px var(--acc), 0 2px 6px rgba(0,0,0,.3); }
+.bnav .home-btn.on svg { filter: none; }
+.music-fab { background: radial-gradient(circle at 34% 26%, rgba(255,255,255,.7) 0%, rgba(255,255,255,0) 42%), radial-gradient(circle at 50% 118%, rgba(0,0,0,.35), rgba(0,0,0,0) 56%), #1db954; box-shadow: 0 8px 18px -4px rgba(29,185,84,.7); }
+
+/* home: quadranti neri (Strength granata) con icona in sfera arancio lucida e riflesso di luce */
+.quads { gap: 12px; }
+.quads .quad { position: relative; overflow: hidden; min-height: 136px; gap: 12px; border: 1px solid rgba(255,255,255,.06); border-radius: 20px; color: #fff;
+  font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 24px; letter-spacing: .03em;
+  background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,0) 42%), radial-gradient(120% 90% at 100% 0%, rgba(139,26,26,.5), transparent 60%), linear-gradient(165deg, #26262a, var(--k));
+  box-shadow: 0 16px 28px -14px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.14); }
+.quads .quad.q-strength { background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0) 42%), radial-gradient(110% 100% at 100% 0%, #c0392b 0%, transparent 55%), linear-gradient(165deg, var(--red), #3a0b0e); }
+.quads .quad::before { content: ''; position: absolute; top: -50%; left: -35%; width: 55%; height: 200%; pointer-events: none; transform: rotate(24deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.08), rgba(255,255,255,0)); }
+.quads .quad span { position: relative; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
+.quads .quad svg { position: relative; width: 30px; height: 30px; padding: 14px; box-sizing: content-box; border-radius: 50%; stroke: var(--on-acc) !important; stroke-width: 2;
+  background: radial-gradient(circle at 34% 26%, rgba(255,255,255,.85) 0%, rgba(255,255,255,.2) 20%, rgba(255,255,255,0) 42%), radial-gradient(circle at 50% 118%, rgba(0,0,0,.38), rgba(0,0,0,0) 56%), var(--acc);
+  box-shadow: 0 10px 22px -6px var(--acc), 0 0 0 3px rgba(255,255,255,.06); }
+.quads .quad:active { transform: scale(.98); filter: brightness(1.08); }
+.set-btn { border: 1px solid var(--line); color: var(--k); background: linear-gradient(180deg, #fff, #ebe9e4);
+  box-shadow: 0 10px 20px -12px rgba(0,0,0,.45), inset 0 1px 0 #fff;
+  font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 21px; letter-spacing: .03em; }
+.set-btn svg { stroke: var(--acc); }
+
+/* sezioni (Diary, Nutrition, Rehab, Drills, schede esercizio) e timer */
+.sheet-bar { background: radial-gradient(90% 170% at 100% 0%, var(--red) 0%, transparent 66%), var(--k); }
+.sheet-title { font-family: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; font-size: 26px; letter-spacing: .02em; }
+.btn-close { background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+.wd.s-done { border-color: var(--acc); background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 50%, rgba(0,0,0,.14)), var(--acc); }
+.wd.s-done small, .wd.s-done b, .wd.s-done span { color: var(--on-acc); }
+.wd.now { box-shadow: inset 0 0 0 2px var(--k); }
+.overlay { background: radial-gradient(120% 70% at 50% 0%, var(--red) 0%, transparent 72%), var(--k); }

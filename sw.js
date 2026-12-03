@@ -1,6 +1,6 @@
 /* TRAIN.ALDO — service worker
    A OGNI RILASCIO incrementa VERSION, altrimenti l'iPhone mostra la versione vecchia. */
-var VERSION = 'v73';
+var VERSION = 'v74';
 var CACHE = 'trainaldo-' + VERSION;
 var CORE = [
   './',

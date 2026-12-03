@@ -109,7 +109,8 @@ Day 4 — Intervals + Arms
 - program.json → bookLines [{src,text}]: frasi motivazionali ORIGINALI ispirate ai libri di Aldo (Sun Tzu, Antifragile; «Niente teste di cazzo» da definire). Non copiare estratti dei libri (diritto d'autore).
 
 ## Design
-- Colori: granata #8b1a1a (primario), bianco/avorio come sfondo, testo quasi nero. Niente temi scuri.
+- Colori (v74, 03/12, deciso da Aldo): quelli di Bow = nero #0f0f10, arancio #e8672a (dal pallone del logo, var --acc, testo sopra --on-acc #111), bianco/carta #f3f2ef come sfondo; il granata #8b1a1a (var --red) resta come SFUMATURA (bagliori radiali nell'header, nel riquadro del giorno, quadrante Strength, sezioni). Header e footer neri, contenuti chiari. In Rehab/Nutrition --red diventa blu/verde e cambia solo la sfumatura. Profili con `theme` (Fisio Hub): --red e --acc = colore del profilo.
+- Stile v74 (ispirato alle grafiche Hippo che Aldo ha mandato, senza loghi Hippo): titoli e numeri in Barlow Condensed Black Italic maiuscolo; «Beyond» a pennello (Caveat Brush) in filigrana nell'header; barrette arancio/bianco/granata in alto; divisore con tacca arancio sotto il titolo pagina; numeri della settimana in riquadri neri tipo tabellone; pulsanti e icone LUCIDI (gradiente con riflesso in alto, sfera arancio con punto luce per tasto Home e icone dei quadranti, alone arancio sulla voce attiva del footer). Tutto nel blocco «v74» in fondo a styles.css.
 - Leggibilità iPhone (versione compatta chiesta il 02/10): testo base 16px, nomi esercizi 16px bold, aree toccabili almeno 44px, contrasto alto.
 - Rispetta le safe area di iPhone (notch e barra home).
 
