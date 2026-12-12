@@ -3,7 +3,7 @@
   'use strict';
 
   var APP_VERSION = '1.13.0';
-  var APP_BUILD = '76';
+  var APP_BUILD = '77';
   var IMG_BASE = 'img/';
   var state = { program: null, plan: null, days: [], day: 0, variant: {}, view: 'home' };
 
@@ -299,7 +299,7 @@
     };
   }
   (function () {   // header fisso: lo spazio sotto segue l'altezza reale (cambia con le tab e con le sezioni)
-    var top = document.querySelector('.top'), setH = function () { document.documentElement.style.setProperty('--hdr', top.offsetHeight + 'px'); };
+    var top = document.querySelector('.top'), lastH = -1, setH = function () { var h = top.offsetHeight; if (h === lastH) return; lastH = h; document.documentElement.style.setProperty('--hdr', h + 'px'); };
     setH(); if (window.ResizeObserver) new ResizeObserver(setH).observe(top); window.addEventListener('resize', setH);
   })();
   document.querySelector('.top .brand').onclick = function () { goHome(); };
@@ -476,7 +476,11 @@
       var pl = planOfKind(k);
       if (k === 'rehab' && !pl) { openInfo('rehab'); navMark('navRehab'); return; }
       if (!pl) { $('sheetTitle').textContent = 'Practice'; $('sheetBody').innerHTML = '<div class="sheet-inner form"><p class="info-t">Nessuna scheda Practice per ora.</p></div>'; showSheet(); return; }
-      selectPlan(pl, true, 'quad'); window.scrollTo(0, 0);
+      try { selectPlan(pl, true, 'quad'); } catch (err) {
+        try { lsSet('trainaldo-lasterr', String(err && err.message || err) + ' | ' + new Date().toISOString()); } catch (x) {}
+        state.view = 'training'; try { state.day = 0; renderTabs(); renderDay(); } catch (x2) { $('main').innerHTML = '<p class="info-t">Errore nel caricare la scheda. Impostazioni → Cerca aggiornamenti.</p>'; }
+      }
+      window.scrollTo(0, 0);
     };
     navMark('navPlan'); window.scrollTo(0, 0);
   }

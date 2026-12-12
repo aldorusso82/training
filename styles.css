@@ -833,7 +833,9 @@ body.prac-grey { --red: #4a4d55; --red-dark: #33353b; --red-soft: #e1e2e5; }
 .quad.q-food { background: #2f6b4f; }
 .set-btn { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 22px auto 0; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 15px; font-weight: 800; }
 .set-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: url(img/bow-logo.png) center 58% / min(86vw, 420px) no-repeat; opacity: .09; mix-blend-mode: multiply; }
+body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: url(img/bow-logo.png) center 58% / min(86vw, 420px) no-repeat; opacity: .07; }
+body:not(.is-home)::before { display: none; }   /* v77: niente livello fisso sotto video e schede (flicker su iPhone) */
+.video { transform: translateZ(0); isolation: isolate; }
 .main, .foot { position: relative; z-index: 1; }
 .bnav { bottom: calc(6px + var(--safe-b)); }
 .bnav button { min-height: 54px; }
