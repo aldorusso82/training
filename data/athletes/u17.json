@@ -1,0 +1,229 @@
+{
+ "name": "U17 ecc",
+ "yoga": false,
+ "cooldown": false,
+ "exercises": {
+  "u_resp": {
+   "name": "Respirazione diaframmatica",
+   "equip": "Tappetino",
+   "cue": "Supino, ginocchia piegate, una mano sul petto e una sull'addome. Inspira dal naso gonfiando l'addome, espira lenta dalla bocca. Ritmo calmo."
+  },
+  "u_lumbar": {
+   "name": "Rotazione lombare ginocchia",
+   "img": "Knee_Across_The_Body",
+   "equip": "Tappetino",
+   "cue": "Supino, ginocchia piegate: lascia cadere le ginocchia da un lato e dall'altro, spalle a terra."
+  },
+  "u_ankle_knee": {
+   "name": "Ankle to knee",
+   "img": "Ankle_On_The_Knee",
+   "equip": "Tappetino",
+   "cue": "Caviglia sul ginocchio opposto, schiena lunga, porta il busto avanti e senti l'anca."
+  },
+  "u_bridge": {
+   "name": "Bridge",
+   "img": "Butt_Lift_Bridge",
+   "equip": "Tappetino",
+   "cue": "Supino, piedi a terra: spingi i talloni e solleva il bacino, glutei stretti in alto, poi scendi piano."
+  },
+  "u_strap": {
+   "name": "Strap and stretch",
+   "img": "Leg-Up_Hamstring_Stretch",
+   "equip": "Cinghia / elastico",
+   "cue": "Supino, cinghia sotto il piede, gamba tesa in alto: tira piano senza staccare il bacino."
+  },
+  "u_hamstring": {
+   "name": "Hamstring stretch",
+   "img": "Seated_Floor_Hamstring_Stretch",
+   "equip": "Tappetino",
+   "cue": "Seduto, una gamba tesa: porta il busto avanti con la schiena lunga fino a sentire il retro coscia."
+  },
+  "u_pigeon": {
+   "name": "Pidgeon",
+   "img": "IT_Band_and_Glute_Stretch",
+   "equip": "Tappetino",
+   "cue": "Una gamba piegata davanti, l'altra distesa dietro: bacino basso, busto avanti, respira."
+  },
+  "u_deadbug": {
+   "name": "Dead bug",
+   "img": "Dead_Bug",
+   "equip": "Tappetino",
+   "cue": "Supino, braccia e ginocchia a 90°: allunga braccio e gamba opposti tenendo la zona lombare a terra."
+  },
+  "u_catcamel": {
+   "name": "Cat and camel",
+   "img": "Cat_Stretch",
+   "equip": "Tappetino",
+   "cue": "Quadrupedia: inarca la schiena (gatto) e poi scendi con il petto (cammello), seguendo il respiro."
+  },
+  "u_child": {
+   "name": "Child's pose",
+   "img": "Childs_Pose",
+   "equip": "Tappetino",
+   "cue": "Siedi sui talloni, braccia avanti, fronte a terra: respira nella schiena."
+  },
+  "u_sphinx": {
+   "name": "Sfinge",
+   "img": "Lower_Back_Curl",
+   "equip": "Tappetino",
+   "cue": "Prono, avambracci a terra, petto aperto, spalle lontane dalle orecchie."
+  },
+  "u_torso": {
+   "name": "Torso twist",
+   "img": "Dancers_Stretch",
+   "equip": "Tappetino",
+   "cue": "Torsione controllata del busto da un lato e dall'altro, spalle rilassate, respira."
+  },
+  "u_neck": {
+   "name": "Mobilità collo",
+   "img": "Side_Neck_Stretch",
+   "cue": "Inclina lenta la testa verso la spalla, spalle rilassate; poi ruota il collo a destra e a sinistra."
+  },
+  "u_hips": {
+   "name": "Mobilità anche",
+   "img": "Hip_Circles_prone",
+   "equip": "Tappetino",
+   "cue": "In quadrupedia porta il ginocchio fuori e fai cerchi ampi con l'anca, lenti e controllati."
+  },
+  "u_shoulders": {
+   "name": "Mobilità spalle",
+   "img": "Shoulder_Circles",
+   "cue": "Cerchi con le spalle: 10 in avanti (in) e 10 indietro (out), ampi e lenti."
+  },
+  "u_pelvis": {
+   "name": "Mobilità bacino",
+   "img": "Standing_Pelvic_Tilt",
+   "cue": "In piedi, ginocchia morbide: porta il bacino avanti e indietro (antiversione/retroversione) con controllo."
+  },
+  "u_ankles": {
+   "name": "Mobilità caviglie",
+   "img": "Ankle_Circles",
+   "cue": "Cerchi lenti con la caviglia in entrambe le direzioni, una gamba alla volta."
+  },
+  "u_toewalk": {
+   "name": "Camminata sulle punte scalzi",
+   "equip": "Campo",
+   "cue": "Scalzi, sali sulle punte e cammina lento, caviglie alte, busto alto. 2 campi."
+  },
+  "u_backwalk": {
+   "name": "Camminata all'indietro scalzi",
+   "equip": "Campo",
+   "cue": "Scalzi, cammina all'indietro con passo controllato, appoggiando prima la punta. 2 campi."
+  }
+ },
+ "plans": [
+  {
+   "id": "scarico",
+   "name": "Scarico post gara",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "days": [
+    {
+     "id": "d1",
+     "tab": "Scarico",
+     "title": "Scarico",
+     "desc": "Lavoro di defaticamento dopo la gara.",
+     "sections": [
+      {
+       "type": "mobility",
+       "label": "Scarico post gara",
+       "items": [
+        {
+         "ex": "u_resp",
+         "reps": "4 min",
+         "time": 240
+        },
+        {
+         "ex": "u_lumbar",
+         "reps": "10×"
+        },
+        {
+         "ex": "u_ankle_knee",
+         "reps": "10× per lato"
+        },
+        {
+         "ex": "u_bridge",
+         "reps": "10×"
+        },
+        {
+         "ex": "u_strap",
+         "reps": "10× per lato"
+        },
+        {
+         "ex": "u_hamstring",
+         "reps": "10× per lato"
+        },
+        {
+         "ex": "u_pigeon",
+         "reps": "10× per lato"
+        },
+        {
+         "ex": "u_deadbug",
+         "reps": "10× per lato"
+        },
+        {
+         "ex": "u_catcamel",
+         "reps": "10 rep"
+        },
+        {
+         "ex": "u_child",
+         "reps": "20''",
+         "time": 20
+        },
+        {
+         "ex": "u_sphinx",
+         "reps": "20''",
+         "time": 20
+        },
+        {
+         "ex": "u_torso",
+         "reps": "10× per lato"
+        },
+        {
+         "ex": "u_neck",
+         "reps": "10× per lato"
+        },
+        {
+         "ex": "u_hips",
+         "reps": "10× per lato"
+        },
+        {
+         "ex": "u_shoulders",
+         "reps": "10× in + 10× out"
+        },
+        {
+         "ex": "u_pelvis",
+         "reps": "10× per lato"
+        },
+        {
+         "ex": "u_ankles",
+         "reps": "10× per lato"
+        },
+        {
+         "ex": "u_toewalk",
+         "reps": "2 campi"
+        },
+        {
+         "ex": "u_backwalk",
+         "reps": "2 campi"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
