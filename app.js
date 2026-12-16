@@ -3,7 +3,7 @@
   'use strict';
 
   var APP_VERSION = '1.13.0';
-  var APP_BUILD = '77';
+  var APP_BUILD = '78';
   var IMG_BASE = 'img/';
   var state = { program: null, plan: null, days: [], day: 0, variant: {}, view: 'home' };
 
@@ -1481,16 +1481,44 @@
     var sumOf = function (arr, f) { return arr.reduce(function (a, x) { return a + (x[f] || 0); }, 0); };
     var fmtShort = function (m) { return m >= 60 ? Math.floor(m / 60) + 'h' + ('0' + (m % 60)).slice(-2) : m + "'"; };
     var tile = function (h, v, l) { return '<button type="button" class="stat" data-hist="' + h + '"><b>' + v + '</b><small>' + l + '</small></button>'; };
+    // Sigla nella casella del giorno fatto: D1, D2… come i tab dell'header, oppure Padel/Corsa/Yoga/Fisio
+    var cellTag = function (x) {
+      if (x.type === 'Fisioterapia') return 'Fisio';
+      if (x.type !== 'Allenamento') return x.type;
+      var pl = state.program.plans.filter(function (p) { return p.id === x.planId; })[0];
+      var dd = pl && pl.days.filter(function (d) { return d.id === x.dayId; })[0];
+      var num = dd && /^Day\s*(\d+)/i.exec(dd.tab || '');
+      return num ? 'D' + num[1] : '✓';
+    };
     var weekStrip = function (lg, mon) {
       var todayIso = isoDate(new Date()), cells = '';
       for (var k = 0; k < 7; k++) {
         var d = addDays(mon, k), iso = isoDate(d), ents = lg.filter(function (x) { return x.when.slice(0, 10) === iso; });
         var act = ents.filter(function (x) { return isAct(x) || x.type === 'Fisioterapia'; }), stop = lg.some(function (x) { return x.type === 'Stop' && x.when.slice(0, 10) <= iso && iso <= x.until; });
         var st = act.length ? 'done' : stop ? 'stop' : iso < todayIso ? 'rest' : iso === todayIso ? 'today' : 'next';
-        var lbl = act.length ? '✓' : stop ? 'Stop' : iso < todayIso ? 'Rest' : iso === todayIso ? 'Oggi' : '·';
+        var lbl = act.length ? cellTag(act[0]) + (act.length > 1 ? '+' : '') : stop ? 'Stop' : iso < todayIso ? 'Rest' : iso === todayIso ? 'Oggi' : '·';
         cells += '<div class="wd s-' + st + (iso === todayIso ? ' now' : '') + '"><small>' + WD[d.getDay()] + '</small><b>' + d.getDate() + '</b><span>' + lbl + '</span></div>';
       }
       return '<div class="wstrip">' + cells + '</div>';
+    };
+    // Settimane precedenti: frecce ‹ › (0 = settimana in corso)
+    var wkOff = 0, selWeek = inWeek, selName = 'questa settimana';
+    var firstIso = log.reduce(function (a, x) { var d = x.when.slice(0, 10); return d < a ? d : a; }, isoDate(now));
+    var train = state.days.filter(function (d) { return d.id !== 'yoga' && !d.optional; }).length;
+    var MM = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+    var weekBox = function () {
+      var mon = addDays(monday, wkOff * 7), sun = addDays(mon, 6), a = isoDate(mon), b = isoDate(sun);
+      selWeek = log.filter(function (x) { var d = x.when.slice(0, 10); return d >= a && d <= b && isAct(x); });
+      var range = mon.getDate() + (mon.getMonth() !== sun.getMonth() ? ' ' + MM[mon.getMonth()] : '') + ' – ' + sun.getDate() + ' ' + MM[sun.getMonth()];
+      selName = wkOff === 0 ? 'questa settimana' : 'settimana ' + range;
+      var days = {}; selWeek.forEach(function (x) { days[x.when.slice(0, 10)] = 1; });
+      var n = Object.keys(days).length;
+      return '<div class="wk-nav"><button type="button" data-wk="-1" aria-label="Settimana precedente"' + (a > firstIso ? '' : ' disabled') + '>‹</button>' +
+        '<div><b>' + (wkOff === 0 ? 'Questa settimana' : wkOff === -1 ? 'Settimana scorsa' : -wkOff + ' settimane fa') + '</b><small>' + range + '</small></div>' +
+        '<button type="button" data-wk="1" aria-label="Settimana successiva"' + (wkOff < 0 ? '' : ' disabled') + '>›</button></div>' +
+        weekStrip(log, mon) +
+        '<p class="wk-count"><b>' + n + '</b> ' + (n === 1 ? 'giorno' : 'giorni') + ' di allenamento' + (train ? ' · obiettivo ' + train : '') + '</p>' +
+        '<div class="stats">' + tile('week', selWeek.length, 'allenamenti') + tile('week', fmtShort(sumOf(selWeek, 'dur')), 'tempo') + tile('week', sumOf(selWeek, 'kcal'), 'kcal') + '</div>';
     };
     var count = function (arr, f) { var o = {}; arr.forEach(function (x) { if (x[f]) o[x[f]] = (o[x[f]] || 0) + 1; }); return o; };
     var byPlace = count(inMonth, 'place'), byType = count(inMonth, 'type');
@@ -1544,8 +1572,7 @@
     };
 
     var h = '<div class="sheet-inner diary">' + (flash ? '<div class="flash">' + esc(flash) + '</div>' + (log.length ? '<button class="btn-big btn-red card-cta" data-card="' + log[log.length - 1].id + '">📤 Crea la card per i social</button>' : '') : '') +
-      '<h3 class="d-h">La mia settimana</h3>' + weekStrip(log, monday) +
-      '<div class="stats">' + tile('week', inWeek.length, 'allenamenti', 'week') + tile('week', fmtShort(sumOf(inWeek, 'dur')), 'tempo', 'week') + tile('week', sumOf(inWeek, 'kcal'), 'kcal', 'week') + '</div>' +
+      '<h3 class="d-h">La mia settimana</h3><div id="wkBox">' + weekBox() + '</div>' +
       '<h3 class="d-h">Questo mese</h3>' +
       '<div class="stats s4">' + tile('month', inMonth.filter(isAct).length, 'allenamenti', 'month') + tile('month', fmtShort(sumOf(inMonth, 'dur')), 'tempo', 'month') + tile('month', sumOf(inMonth, 'kcal'), 'kcal', 'month') + tile('stop', stopDays, 'giorni di stop', 'stop') + '</div>' +
       '<p class="muted small hist-tip">Tocca un riquadro per vedere lo storico.</p>' +
@@ -1569,10 +1596,12 @@
     $('sheetBody').querySelector('.diary').onclick = function (ev) {
       var n = ev.target.closest('[data-new]');
       if (n) { closeSheet(false); setTimeout(function () { openLogForm(n.dataset.new, n.dataset.new === 'Fisioterapia' ? 'Seduta di fisioterapia' : ''); }, 50); return; }
+      var wb = ev.target.closest('[data-wk]');
+      if (wb) { wkOff = Math.min(0, wkOff + +wb.dataset.wk); $('wkBox').innerHTML = weekBox(); $('histH').textContent = 'Storico'; $('histBox').innerHTML = histHtml(); return; }
       var hs = ev.target.closest('[data-hist]');
       if (hs) {
-        var k = hs.dataset.hist, arr = k === 'week' ? inWeek : k === 'month' ? inMonth.filter(isAct) : log.filter(function (x) { return x.type === 'Stop'; });
-        $('histH').textContent = 'Storico · ' + (k === 'week' ? 'questa settimana' : k === 'month' ? 'questo mese' : 'stop') + ' (' + arr.length + ')';
+        var k = hs.dataset.hist, arr = k === 'week' ? selWeek : k === 'month' ? inMonth.filter(isAct) : log.filter(function (x) { return x.type === 'Stop'; });
+        $('histH').textContent = 'Storico · ' + (k === 'week' ? selName : k === 'month' ? 'questo mese' : 'stop') + ' (' + arr.length + ')';
         $('histBox').innerHTML = (arr.length ? arr.slice().reverse().map(histRow).join('') : '<p class="muted">Nessuna registrazione.</p>') + '<button type="button" class="btn-ghost-dark" id="histAll">Mostra tutto lo storico</button>';
         $('histH').scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;

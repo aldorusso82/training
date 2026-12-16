@@ -189,3 +189,5 @@ index.html · styles.css · app.js · data/program.json · img/ · icons/ · man
 - v73 (24/11): Viviana ha il nuovo piano `v-house` «Scheda House Nov–Dic» (PDF di Francesco Cubelli del 12/11/2026, 3 giorni G-1/G-2/G-3, 7 settimane, `start` 2026-11-12, from/until 2026-11-12→2027-01-01; esercizi `h_*`, video dei link del PDF tutti verificati con oembed). Il vecchio «Programma 6–7 settimane» ha `until` 2026-11-11 e resta consultabile dal menu Scheda. «Crunch a scelta» senza video (solo ricerca YouTube). Stretching total body = sezione note senza video.
 
 - v76 (12/12): gruppo «U17 ecc» (`data/athletes/u17.json`, link `?atleta=u17`, in index.json): un piano Strength «Scarico post gara» (19 esercizi di mobilità/defaticamento, esercizi propri `u_*`, foto reali; respirazione e camminate senza foto). Pensato per l'uso di gruppo post gara.
+
+- v78 (16/12): Diary → «La mia settimana» con frecce ‹ › per le settimane precedenti (fino alla prima registrazione): 7 caselle con D1…D4/Padel/Corsa/Fisio nei giorni fatti, conteggio giorni di allenamento e riquadri della settimana scelta.
